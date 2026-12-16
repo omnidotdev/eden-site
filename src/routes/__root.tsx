@@ -1,3 +1,4 @@
+import { jsonLdScript } from "@omnidotdev/providers/seo";
 import {
   HeadContent,
   Outlet,
@@ -54,16 +55,13 @@ export const Route = createRootRouteWithContext<{
       },
     ],
     scripts: [
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "SoftwareApplication",
-          name: app.name,
-          url: BASE_URL,
-          description: app.description,
-        }),
-      },
+      jsonLdScript({
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        name: app.name,
+        url: BASE_URL,
+        description: app.description,
+      }),
     ],
   }),
   errorComponent: DefaultCatchBoundary,
