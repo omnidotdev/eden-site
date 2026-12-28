@@ -23,8 +23,8 @@ const ProblemSolutionSection = () => (
             </CardTitle>
           </CardHeader>
           <CardContent className="text-base-600 dark:text-base-400">
-            New developers spend hours troubleshooting missing dependencies,
-            wrong versions, and misconfigured environment variables.
+            New developers spend hours troubleshooting missing dependencies and
+            environment variables that were never set.
           </CardContent>
         </CardRoot>
 
