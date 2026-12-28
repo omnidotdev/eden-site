@@ -14,7 +14,7 @@ const HeroSection = () => (
       <div className="mb-6 flex justify-center gap-2">
         <Badge className="border-green-500/20 bg-green-500/10 text-green-700 dark:text-green-300">
           <Leaf className="mr-1 size-3" />
-          Open Source (MIT)
+          Open Source (Apache-2.0)
         </Badge>
         <Badge className="border-amber-500/20 bg-amber-500/10 text-amber-700 dark:text-amber-300">
           <SiRust className="mr-1 size-3" />

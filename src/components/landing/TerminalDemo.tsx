@@ -7,7 +7,14 @@ const TerminalDemo = () => (
       <div className="overflow-hidden rounded-lg border border-base-200 bg-base-950 shadow-2xl dark:border-base-800">
         <div className="flex items-center border-base-800 border-b bg-base-900 px-4 py-3">
           <span className="font-mono text-base-400 text-sm">
-            omni-terminal (not a real product we're just advertising our name)
+            <a
+              href="https://terminal.omni.dev"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-base-200 hover:underline"
+            >
+              Omni Terminal
+            </a>
           </span>
         </div>
         <div className="p-4 font-mono text-sm">
