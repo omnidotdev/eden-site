@@ -1,8 +1,7 @@
 @import "tailwindcss";
-@import "@fontsource/texturina/400.css";
-@import "@fontsource/texturina/500.css";
-@import "@fontsource/texturina/600.css";
-@import "@fontsource/texturina/700.css";
+@import "@fontsource-variable/albert-sans";
+@import "@fontsource-variable/azeret-mono";
+@import "@fontsource/caprasimo/400.css";
 @import "@omnidotdev/thornberry/base.css";
 @import "tw-animate-css";
 @source "../../../node_modules/@omnidotdev/thornberry/build";
@@ -10,7 +9,8 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-texturina: "Texturina", serif;
+  --font-sans: var(--text-family);
+  --font-mono: var(--mono-family);
   --font-display: var(--display-family);
   --font-text: var(--text-family);
 
@@ -52,63 +52,64 @@
 }
 
 :root {
-  --base-50: oklch(0.985 0.0013 286.84);
-  --base-100: oklch(0.967 0.0027 286.38);
-  --base-200: oklch(0.92 0.0053 286.32);
-  --base-300: oklch(0.871 0.008 286.29);
-  --base-400: oklch(0.705 0.012 286.07);
-  --base-500: oklch(0.552 0.016 285.94);
-  --base-600: oklch(0.442 0.0147 285.79);
-  --base-700: oklch(0.37 0.012 285.81);
-  --base-800: oklch(0.274 0.008 286.03);
-  --base-900: oklch(0.21 0.0053 285.89);
-  --base-950: oklch(0.141 0.004 285.83);
-  --base-1000: oklch(0.096 0.0027 285.79);
+  --base-50: #eef7ea;
+  --base-100: #e1f0de;
+  --base-200: #d4ecd2;
+  --base-300: #b9d6bb;
+  --base-400: #aecbb6;
+  --base-500: #5f7d69;
+  --base-600: #3d5a48;
+  --base-700: #2d5146;
+  --base-800: #14301f;
+  --base-900: #18332d;
+  --base-950: #0f2320;
+  --base-1000: #0a1917;
 
-  --background: var(--color-white);
+  --background: var(--base-50);
   --foreground: var(--base-800);
-  --card: var(--color-white);
+  --card: #fff;
   --card-foreground: var(--base-800);
-  --popover: var(--color-white);
+  --popover: #fff;
   --popover-foreground: var(--base-800);
-  --primary: oklch(0.527 0.154 150.069);
-  --primary-foreground: var(--color-white);
-  --secondary: var(--base-100);
+  --primary: #156f35;
+  --primary-foreground: #fff;
+  --secondary: var(--base-200);
   --secondary-foreground: var(--base-800);
-  --muted: var(--base-50);
+  --muted: var(--base-100);
   --muted-foreground: var(--base-600);
-  --accent: var(--base-100);
+  --accent: var(--base-200);
   --accent-foreground: var(--base-800);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: var(--base-200);
+  --destructive: #a5301d;
+  --border: var(--base-300);
   --input: var(--base-300);
-  --ring: oklch(0.527 0.154 150.069);
-  --radius: 0.5rem;
-  --display-family: var(--font-sans);
+  --ring: #0c5c2a;
+  --radius: 0.75rem;
+  --display-family: "Caprasimo", serif;
   --display-weight: 400;
-  --text-family: var(--font-sans);
+  --text-family: "Albert Sans Variable", sans-serif;
   --text-weight: 400;
+  --mono-family: "Azeret Mono Variable", monospace;
 }
 
 .dark {
   --background: var(--base-950);
-  --foreground: var(--base-200);
-  --card: var(--base-950);
-  --card-foreground: var(--base-200);
-  --popover: var(--base-950);
-  --popover-foreground: var(--base-200);
-  --primary: oklch(0.696 0.17 162.48);
-  --primary-foreground: var(--base-950);
-  --secondary: var(--base-800);
-  --secondary-foreground: var(--base-200);
+  --foreground: #e9f6e6;
+  --card: var(--base-900);
+  --card-foreground: #e9f6e6;
+  --popover: var(--base-900);
+  --popover-foreground: #e9f6e6;
+  --primary: #74d68b;
+  --primary-foreground: #0b2413;
+  --secondary: var(--base-700);
+  --secondary-foreground: #e9f6e6;
   --muted: var(--base-900);
   --muted-foreground: var(--base-400);
   --accent: var(--base-900);
-  --accent-foreground: var(--base-200);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: var(--base-800);
+  --accent-foreground: #e9f6e6;
+  --destructive: #ff9c86;
+  --border: var(--base-700);
   --input: var(--base-700);
-  --ring: oklch(0.696 0.17 162.48);
+  --ring: #a8f0b8;
 }
 
 @layer base {
@@ -128,17 +129,9 @@
   h1,
   h2,
   h3 {
-    font-family: var(--font-texturina);
-  }
-}
-
-@layer utilities {
-  .no-scrollbar::-webkit-scrollbar {
-    display: none;
-  }
-
-  .no-scrollbar {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
+    font-family: var(--display-family);
+    font-weight: var(--display-weight);
+    /* Caprasimo has one weight, and a faked bold clogs it */
+    font-synthesis: none;
   }
 }
