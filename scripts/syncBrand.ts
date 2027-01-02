@@ -24,8 +24,11 @@ const BRAND_DIR = join(PUBLIC_DIR, "brand");
 /** Catalog request timeout, so an unreachable API cannot hang the script. */
 const CATALOG_TIMEOUT_MS = 15_000;
 
-const fetchWithTimeout: typeof fetch = (input, init) =>
-  fetch(input, { ...init, signal: AbortSignal.timeout(CATALOG_TIMEOUT_MS) });
+const fetchWithTimeout = Object.assign(
+  (input: RequestInfo | URL, init?: RequestInit) =>
+    fetch(input, { ...init, signal: AbortSignal.timeout(CATALOG_TIMEOUT_MS) }),
+  { preconnect: fetch.preconnect },
+);
 
 const syncBrand = async () => {
   const productId = app.productId.trim();
