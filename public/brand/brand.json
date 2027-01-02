@@ -1,6 +1,7 @@
 {
   "productId": "eden",
   "name": "Eden",
-  "version": "ba0666cde0de",
-  "color": "#008236"
+  "version": "dbda304de38d",
+  "color": "#156f35",
+  "appIconBackground": "#ffffff"
 }
